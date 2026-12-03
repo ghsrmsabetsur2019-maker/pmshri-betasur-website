@@ -533,9 +533,10 @@ header.main{
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),0 10px 22px rgba(0,0,0,.18);
   padding:5px; object-fit:contain;
 }
-nav ul{gap:8px;}
+nav ul{gap:4px;}
 nav a{
-  padding:8px 12px; border-radius:999px; border:1px solid transparent; transition:.2s ease;
+  padding:8px 9px; border-radius:999px; border:1px solid transparent; transition:.2s ease;
+  font-size:0.85rem;
 }
 nav a:hover, nav a.active{background:rgba(255,255,255,.13); border-color:rgba(241,184,59,.48); transform:translateY(-1px);}
 #langToggle{box-shadow:0 8px 18px rgba(0,0,0,.14); transition:.2s ease;}
@@ -941,3 +942,9 @@ html.dark .hero-duo-label{ background:rgba(20,26,28,.86); color:#F5F0E1; }
 .notice-share svg{ width:20px; height:20px; fill:currentColor; }
 .notice-share:hover{ transform:scale(1.08); box-shadow:0 6px 14px rgba(37,211,102,.4); }
 @media print{ .notice-share{ display:none; } }
+
+
+@media (min-width: 901px) and (max-width: 1280px){
+  nav a{padding:8px 7px; font-size:0.82rem;}
+  nav ul{gap:2px;}
+}
