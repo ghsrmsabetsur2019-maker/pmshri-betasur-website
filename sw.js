@@ -6,7 +6,7 @@ const CACHE_NAME = 'pmshri-betasur-v2';
 const CORE_ASSETS = [
   'index.html', 'about.html', 'academics.html', 'admissions.html', 'facilities.html',
   'staff.html', 'notices.html', 'downloads.html', 'gallery.html', 'contact.html',
-  'privacy.html', 'application-status.html', '404.html',
+  'privacy.html', 'application-status.html','student-corner.html', '404.html',
   'styles.css', 'script.js', 'manifest.json', 'favicon.svg',
   'images/school-building.jpg', 'images/school-building-2.jpg', 'images/pm-shri-logo.png',
   'icons/icon-192.png', 'icons/icon-512.png'
