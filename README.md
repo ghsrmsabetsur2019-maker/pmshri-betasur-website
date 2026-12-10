@@ -150,9 +150,9 @@ More detail on creating the Sheet and staff logins is in `DEPLOYMENT_GUIDE.md`.
 
 | Account | Controls | Held by |
 |---|---|---|
-| Google account | The Sheet and Apps Script | |
-| GitHub account | This repository | |
-| Cloudflare account | Hosting | |
+| Google account | The Sheet and Apps Script | School |
+| GitHub account | This repository | School |
+| Cloudflare account | Hosting | School |
 
 Write down who holds each one and where the recovery phone or email goes. Do not write passwords here.
 
