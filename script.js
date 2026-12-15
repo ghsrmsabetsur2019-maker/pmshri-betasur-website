@@ -469,7 +469,7 @@ window.addEventListener('DOMContentLoaded', function () {
 // If the sheet is not set up or cannot load, the circular already written
 // in downloads.html stays visible.
 // ---------------------------------------------------------------------
-const CIRCULARS_CSV_URL = 'PASTE_YOUR_PUBLISHED_CIRCULARS_CSV_URL_HERE';
+const CIRCULARS_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQwVHxWjsXG9_PEKat5V1LVEgYNtzUIjmdAiL71fwWCtUL4-poIuAHE2_zUKJxhY2Uphv7jmHvCuSOf/pub?gid=461519393&single=true&output=csvE';
 
 (function () {
   var PAGE_SIZE = 10;
