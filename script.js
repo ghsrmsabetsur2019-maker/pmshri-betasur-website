@@ -27,7 +27,7 @@ function submitApplication(e) {
   const statusEl = document.getElementById('apply-status');
   const btn = document.getElementById('apply-submit-btn');
 
-  if (FORM_ENDPOINT.indexOf('PASTE_YOUR') === 0) {
+  if (FORM_ENDPOINT.indexOf('_YOUR') === 0) {
     if (statusEl) {
       statusEl.textContent = 'Form is not connected yet. See DEPLOYMENT_GUIDE.md to link it to your Google Sheet.';
       statusEl.className = 'apply-status apply-status-error';
@@ -98,7 +98,7 @@ function submitContactMessage(e) {
   const statusEl = document.getElementById('contact-status');
   const btn = document.getElementById('contact-submit-btn');
 
-  if (FORM_ENDPOINT.indexOf('PASTE_YOUR') === 0) {
+  if (FORM_ENDPOINT.indexOf('_YOUR') === 0) {
     if (statusEl) {
       statusEl.textContent = 'Form is not connected yet. See DEPLOYMENT_GUIDE.md to link it to your Google Sheet.';
       statusEl.className = 'apply-status apply-status-error';
@@ -190,7 +190,7 @@ function escapeHtml(str) {
 }
 
 function loadNotices() {
-  if (NOTICES_CSV_URL.indexOf('PASTE_YOUR') === 0) return;
+  if (NOTICES_CSV_URL.indexOf('_YOUR') === 0) return;
   const fullList = document.getElementById('notices-list-full');
   const miniLists = document.querySelectorAll('#notices-mini');
   if (!fullList && miniLists.length === 0) return;
@@ -469,7 +469,7 @@ window.addEventListener('DOMContentLoaded', function () {
 // If the sheet is not set up or cannot load, the circular already written
 // in downloads.html stays visible.
 // ---------------------------------------------------------------------
-const CIRCULARS_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQwVHxWjsXG9_PEKat5V1LVEgYNtzUIjmdAiL71fwWCtUL4-poIuAHE2_zUKJxhY2Uphv7jmHvCuSOf/pub?gid=461519393&single=true&output=csvE';
+const CIRCULARS_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQwVHxWjsXG9_PEKat5V1LVEgYNtzUIjmdAiL71fwWCtUL4-poIuAHE2_zUKJxhY2Uphv7jmHvCuSOf/pub?gid=461519393&single=true&output=csv';
 
 (function () {
   var PAGE_SIZE = 10;
@@ -536,7 +536,7 @@ const CIRCULARS_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQwVH
     yearSel.addEventListener('change', function () { shown = PAGE_SIZE; render(); });
     more.addEventListener('click', function () { shown += PAGE_SIZE; render(); });
 
-    if (CIRCULARS_CSV_URL.indexOf('PASTE_YOUR') === 0) return;   // not set up yet: keep the circular already in the HTML
+    if (CIRCULARS_CSV_URL.indexOf('_YOUR') === 0) return;   // not set up yet: keep the circular already in the HTML
 
     fetch(CIRCULARS_CSV_URL)
       .then(function (res) { return res.text(); })
