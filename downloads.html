@@ -134,7 +134,23 @@
     </li>
 
 </ul>
-
+<h3 style="margin-top:32px;"><span class="t-en">Circulars</span><span class="t-kn">ಸುತ್ತೋಲೆಗಳು</span></h3>
+<p class="t-en">Newest first. Older circulars stay here.</p>
+<p class="t-kn">ಹೊಸದು ಮೊದಲು. ಹಳೆಯ ಸುತ್ತೋಲೆಗಳೂ ಇಲ್ಲಿಯೇ ಇರುತ್ತವೆ.</p>
+<div class="circ-tools">
+  <label for="circ-year"><span class="t-en">Year</span><span class="t-kn">ವರ್ಷ</span></label>
+  <select id="circ-year"><option value="">All years / ಎಲ್ಲಾ ವರ್ಷಗಳು</option></select>
+</div>
+<ul class="notice-list" id="circ-list">
+  <li class="dl-row">
+    <span><span class="t-en">Latest circular</span><span class="t-kn">ಇತ್ತೀಚಿನ ಸುತ್ತೋಲೆ</span></span>
+    <span class="dl-actions">
+      <button class="preview-btn" onclick="openPdfPreview('downloads/latest-circular.pdf', 'Latest circular')"><span class="t-en">Preview</span><span class="t-kn">ಪೂರ್ವವೀಕ್ಷಣೆ</span></button>
+      <a class="download-btn" href="downloads/latest-circular.pdf" download><span class="t-en">Download</span><span class="t-kn">ಡೌನ್‌ಲೋಡ್</span></a>
+    </span>
+  </li>
+</ul>
+<button type="button" id="circ-more" class="preview-btn" style="display:none;"><span class="t-en">Show older circulars</span><span class="t-kn">ಹಳೆಯ ಸುತ್ತೋಲೆಗಳನ್ನು ತೋರಿಸಿ</span></button>
 <div class="pdf-modal" id="pdfModal">
   <div class="pdf-modal-inner">
     <div class="pdf-modal-header">
