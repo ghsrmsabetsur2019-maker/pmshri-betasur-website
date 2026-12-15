@@ -540,8 +540,12 @@ const CIRCULARS_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQwVH
 
     fetch(CIRCULARS_CSV_URL)
       .then(function (res) { return res.text(); })
-      .then(function (text) {
-        var rows = parseCSV(text).slice(1)                                   // drop the header row
+           .then(function (text) {
+        if (/^\s*</.test(text)) return;                                      // got a web page, not CSV: keep the HTML version
+        var all = parseCSV(text);
+        var head = (all[0] || []).join(',').toLowerCase();
+        if (head.indexOf('date') === -1 || head.indexOf('file') === -1) return;   // not the Circulars tab: keep the HTML version
+        var rows = all.slice(1)                                              // drop the header row                                  // drop the header row
           .filter(function (r) { return r[0] && r[0].trim() !== '' && r[3] && r[3].trim() !== ''; })
           .filter(function (r) { return !r[4] || r[4].trim().toLowerCase() !== 'no'; });
         items = rows.map(function (r) {
