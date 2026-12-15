@@ -455,3 +455,119 @@ window.addEventListener('DOMContentLoaded', function () {
   new MutationObserver(addButtons).observe(list, { childList: true });
 });
 
+
+
+
+// ---------------------------------------------------------------------
+// Circulars archive (Downloads page).
+// Staff add ONE ROW per circular in the "Circulars" tab of the school's
+// Google Sheet. Old rows stay, so every earlier circular remains listed.
+// Columns: Date (e.g. 2026-11-25), Title (English), Title (Kannada), File,
+//          Show (yes/no, optional)
+// File is either a PDF name inside downloads/circulars/ (2026-11-25-holiday.pdf),
+// a path such as downloads/latest-circular.pdf, or a full web link.
+// If the sheet is not set up or cannot load, the circular already written
+// in downloads.html stays visible.
+// ---------------------------------------------------------------------
+const CIRCULARS_CSV_URL = 'PASTE_YOUR_PUBLISHED_CIRCULARS_CSV_URL_HERE';
+
+(function () {
+  var PAGE_SIZE = 10;
+  var items = [];
+  var shown = PAGE_SIZE;
+
+  function parseDate(s) {
+    s = (s || '').trim();
+    var m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+    if (m) return new Date(+m[1], +m[2] - 1, +m[3]);
+    m = s.match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4})$/);
+    if (m) return new Date(+m[3], +m[2] - 1, +m[1]);   // day first, as written in India
+    return new Date(s);
+  }
+  function fmtDate(d, locale) {
+    try { return d.toLocaleDateString(locale, { day: 'numeric', month: 'short', year: 'numeric' }); }
+    catch (e) { return d.toDateString(); }
+  }
+  function safeLink(file) {
+    file = (file || '').trim();
+    if (!file) return null;
+    if (/^https?:\/\//i.test(file)) return { url: file, external: true };
+    if (/^[a-z][a-z0-9+.\-]*:/i.test(file) || file.indexOf('..') !== -1) return null;   // blocks javascript:, data:, etc.
+    var path = file.indexOf('/') === -1 ? 'downloads/circulars/' + file : file.replace(/^\/+/, '');
+    return { url: encodeURI(path), external: false };
+  }
+
+  function rowHtml(it) {
+    var text = '<span>' +
+      '<span class="circ-date"><span class="t-en">' + escapeHtml(it.dEn) + '</span><span class="t-kn">' + escapeHtml(it.dKn) + '</span></span>' +
+      '<span class="circ-title"><span class="t-en">' + escapeHtml(it.en) + '</span><span class="t-kn">' + escapeHtml(it.kn) + '</span></span>' +
+      '</span>';
+    var actions = '';
+    if (it.link && it.link.external) {
+      actions = '<a class="download-btn" href="' + escapeHtml(it.link.url) + '" target="_blank" rel="noopener"><span class="t-en">Open</span><span class="t-kn">\u0CA4\u0CC6\u0CB0\u0CC6\u0CAF\u0CBF\u0CB0\u0CBF</span></a>';
+    } else if (it.link) {
+      actions = '<button type="button" class="preview-btn" data-url="' + escapeHtml(it.link.url) + '" data-title="' + escapeHtml(it.en) + '"><span class="t-en">Preview</span><span class="t-kn">\u0CAA\u0CC2\u0CB0\u0CCD\u0CB5\u0CB5\u0CC0\u0C95\u0CCD\u0CB7\u0CA3\u0CC6</span></button>' +
+        '<a class="download-btn" href="' + escapeHtml(it.link.url) + '" download><span class="t-en">Download</span><span class="t-kn">\u0CA1\u0CCC\u0CA8\u0CCD\u200C\u0CB2\u0CCB\u0CA1\u0CCD</span></a>';
+    }
+    return '<li class="dl-row circ-row">' + text + '<span class="dl-actions">' + actions + '</span></li>';
+  }
+
+  function render() {
+    var list = document.getElementById('circ-list');
+    var year = document.getElementById('circ-year').value;
+    var visible = items.filter(function (it) { return !year || String(it.year) === year; });
+    var slice = visible.slice(0, shown);
+    list.innerHTML = slice.length
+      ? slice.map(rowHtml).join('')
+      : '<li class="circ-empty"><span class="t-en">No circulars for this year.</span><span class="t-kn">\u0C88 \u0CB5\u0CB0\u0CCD\u0CB7\u0C95\u0CCD\u0C95\u0CC6 \u0CB8\u0CC1\u0CA4\u0CCD\u0CA4\u0CCB\u0CB2\u0CC6\u0C97\u0CB3\u0CBF\u0CB2\u0CCD\u0CB2.</span></li>';
+    document.getElementById('circ-more').style.display = visible.length > shown ? '' : 'none';
+  }
+
+  function load() {
+    var list = document.getElementById('circ-list');
+    if (!list) return;
+    var yearSel = document.getElementById('circ-year');
+    var more = document.getElementById('circ-more');
+
+    list.addEventListener('click', function (e) {
+      var b = e.target.closest('.preview-btn');
+      if (b && b.hasAttribute('data-url')) openPdfPreview(b.getAttribute('data-url'), b.getAttribute('data-title'));
+    });
+    yearSel.addEventListener('change', function () { shown = PAGE_SIZE; render(); });
+    more.addEventListener('click', function () { shown += PAGE_SIZE; render(); });
+
+    if (CIRCULARS_CSV_URL.indexOf('PASTE_YOUR') === 0) return;   // not set up yet: keep the circular already in the HTML
+
+    fetch(CIRCULARS_CSV_URL)
+      .then(function (res) { return res.text(); })
+      .then(function (text) {
+        var rows = parseCSV(text).slice(1)                                   // drop the header row
+          .filter(function (r) { return r[0] && r[0].trim() !== '' && r[3] && r[3].trim() !== ''; })
+          .filter(function (r) { return !r[4] || r[4].trim().toLowerCase() !== 'no'; });
+        items = rows.map(function (r) {
+          var d = parseDate(r[0]), ok = !isNaN(d.getTime());
+          return {
+            d: d, ok: ok, year: ok ? d.getFullYear() : '',
+            dEn: ok ? fmtDate(d, 'en-IN') : r[0].trim(),
+            dKn: ok ? fmtDate(d, 'kn-IN-u-nu-latn') : r[0].trim(),
+            en: (r[1] || r[2] || '').trim(), kn: (r[2] || r[1] || '').trim(),
+            link: safeLink(r[3])
+          };
+        }).filter(function (it) { return it.link; })                             // skip rows whose file/link is missing or unsafe
+          .sort(function (a, b) { return (b.ok ? b.d.getTime() : 0) - (a.ok ? a.d.getTime() : 0); });   // newest first
+        if (!items.length) return;                                           // nothing usable: keep the HTML version
+
+        var years = [];
+        items.forEach(function (it) { if (it.ok && years.indexOf(it.year) === -1) years.push(it.year); });
+        years.sort(function (a, b) { return b - a; });
+        yearSel.innerHTML = '<option value="">All years / \u0C8E\u0CB2\u0CCD\u0CB2\u0CBE \u0CB5\u0CB0\u0CCD\u0CB7\u0C97\u0CB3\u0CC1</option>' +
+          years.map(function (y) { return '<option value="' + y + '">' + y + '</option>'; }).join('');
+        shown = PAGE_SIZE;
+        render();
+      })
+      .catch(function () { /* keep the circular already in the HTML */ });
+  }
+
+  window.addEventListener('DOMContentLoaded', load);
+})();
+
