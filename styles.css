@@ -956,3 +956,6 @@ html.dark .hero-duo-label{ background:rgba(20,26,28,.86); color:#F5F0E1; }
 .circ-title{ display:block; font-weight:500; }
 .circ-empty{ padding:14px 0; color:var(--ink-soft); }
 #circ-more{ margin-top:14px; }
+
+
+footer .footer-bottom{ justify-content:center; text-align:center; }
