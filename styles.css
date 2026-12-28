@@ -959,3 +959,11 @@ html.dark .hero-duo-label{ background:rgba(20,26,28,.86); color:#F5F0E1; }
 
 
 footer .footer-bottom{ justify-content:center; text-align:center; }
+
+
+@media (min-width:1200px){
+  header.main nav{ width:100%; }
+  header.main nav ul{ flex-wrap:nowrap; gap:0; justify-content:space-between; }
+  header.main nav a{ font-size:0.76rem; padding:7px 5px; white-space:nowrap; }
+  header.main nav button#langToggle{ font-size:0.75rem; padding:6px 9px; white-space:nowrap; }
+}
