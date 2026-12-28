@@ -53,6 +53,9 @@
 .sp .card:nth-of-type(even)>.pic{order:2}@media(max-width:700px){.sp .card:nth-of-type(even)>.pic{order:0}}
 dialog.big{padding:0;border:0;border-radius:14px;width:min(94vw,900px);background:#000}dialog.big img{display:block;width:100%;cursor:zoom-out}dialog.big::backdrop{background:rgba(0,0,0,.85)}
 @media(prefers-reduced-motion:reduce){.pic{animation:none}}
+dialog.big{position:fixed;inset:0;margin:auto;width:-moz-fit-content;width:fit-content;height:-moz-fit-content;height:fit-content;max-width:96vw;max-height:92vh;overflow:hidden;background:transparent}
+dialog.big img{width:min(94vw,160vh)!important;height:auto!important;max-height:90vh!important;object-fit:contain!important;border-radius:14px}
+.sp .pic img{height:auto!important;object-fit:contain!important}
 </style>
 </head>
 <body>
