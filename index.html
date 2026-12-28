@@ -309,5 +309,23 @@
     splash.addEventListener('click', hideSplash);
   })();
 </script>
+
+  <dialog id="bigPhoto" style="position:fixed; inset:0; margin:auto; padding:0; border:0; background:transparent; width:fit-content; height:fit-content; max-width:96vw; max-height:92vh; overflow:hidden;">
+  <img alt="" style="display:block; width:auto; height:auto; max-width:94vw; max-height:90vh; border-radius:14px; cursor:zoom-out;">
+</dialog>
+<style>#bigPhoto::backdrop{background:rgba(0,0,0,.85);}</style>
+<script>
+(function(){
+  var d=document.getElementById('bigPhoto'), big=d.querySelector('img');
+  d.onclick=function(){ d.close(); };
+  document.querySelectorAll('img[src^="images/school-building"]').forEach(function(im){
+    var box=im.closest('.hero-duo-item')||im;
+    box.style.cursor='zoom-in';
+    box.addEventListener('click',function(){
+      big.src=im.src; big.alt=im.alt; d.showModal();
+    });
+  });
+})();
+</script>
 </body>
 </html>
