@@ -1,13 +1,11 @@
 // Service worker for PM Shri Karnataka Public School Betasur website.
 // Makes the site installable and lets pages open from cache on a poor connection.
 // Bump CACHE_NAME if you ever want to clear old cached files from visitors' phones.
-const CACHE_NAME = 'pmshri-betasur-v2';
-
+const CACHE_NAME = 'pmshri-betasur-v3';
 const CORE_ASSETS = [
   'index.html', 'about.html', 'academics.html', 'admissions.html', 'facilities.html',
   'staff.html', 'notices.html', 'downloads.html', 'gallery.html', 'contact.html',
-  'privacy.html', 'application-status.html','student-corner.html', '404.html',
-  'styles.css', 'script.js', 'manifest.json', 'favicon.svg',
+  'privacy.html', 'application-status.html','student-corner.html', 'science-park.html', '404.html',  'styles.css', 'script.js', 'manifest.json', 'favicon.svg',
   'images/school-building.jpg', 'images/school-building-2.jpg', 'images/pm-shri-logo.png',
   'icons/icon-192.png', 'icons/icon-512.png'
 ];
