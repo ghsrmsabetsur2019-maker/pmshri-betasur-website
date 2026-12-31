@@ -1,14 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://REPLACE-WITH-YOUR-DOMAIN/index.html</loc></url>
-  <url><loc>https://REPLACE-WITH-YOUR-DOMAIN/about.html</loc></url>
-  <url><loc>https://REPLACE-WITH-YOUR-DOMAIN/academics.html</loc></url>
-  <url><loc>https://REPLACE-WITH-YOUR-DOMAIN/admissions.html</loc></url>
-  <url><loc>https://REPLACE-WITH-YOUR-DOMAIN/facilities.html</loc></url>
-  <url><loc>https://REPLACE-WITH-YOUR-DOMAIN/staff.html</loc></url>
-  <url><loc>https://REPLACE-WITH-YOUR-DOMAIN/notices.html</loc></url>
-  <url><loc>https://REPLACE-WITH-YOUR-DOMAIN/downloads.html</loc></url>
-  <url><loc>https://REPLACE-WITH-YOUR-DOMAIN/gallery.html</loc></url>
-  <url><loc>https://REPLACE-WITH-YOUR-DOMAIN/contact.html</loc></url>
-    <url><loc>https://REPLACE-WITH-YOUR-DOMAIN/student-corner.html</loc></url>
+  <url><loc>https://pmshri-betasur.ghsrmsabetsur2019.workers.dev/index.html</loc></url>
+  <url><loc>https://pmshri-betasur.ghsrmsabetsur2019.workers.dev/about.html</loc></url>
+  <url><loc>https://pmshri-betasur.ghsrmsabetsur2019.workers.dev/academics.html</loc></url>
+  <url><loc>https://pmshri-betasur.ghsrmsabetsur2019.workers.dev/admissions.html</loc></url>
+  <url><loc>https://pmshri-betasur.ghsrmsabetsur2019.workers.dev/facilities.html</loc></url>
+  <url><loc>https://pmshri-betasur.ghsrmsabetsur2019.workers.dev/staff.html</loc></url>
+  <url><loc>https://pmshri-betasur.ghsrmsabetsur2019.workers.dev/notices.html</loc></url>
+  <url><loc>https://pmshri-betasur.ghsrmsabetsur2019.workers.dev/downloads.html</loc></url>
+  <url><loc>https://pmshri-betasur.ghsrmsabetsur2019.workers.dev/gallery.html</loc></url>
+  <url><loc>https://pmshri-betasur.ghsrmsabetsur2019.workers.dev/contact.html</loc></url>
+  <url><loc>https://pmshri-betasur.ghsrmsabetsur2019.workers.dev/student-corner.html</loc></url>
+  <url><loc>https://pmshri-betasur.ghsrmsabetsur2019.workers.dev/science-park.html</loc></url>
 </urlset>
